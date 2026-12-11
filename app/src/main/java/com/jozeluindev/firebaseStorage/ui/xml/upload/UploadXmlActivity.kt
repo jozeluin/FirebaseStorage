@@ -21,17 +21,26 @@ class UploadXmlActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityUploadXmlBinding
     private val uploadViewModel: UploadXMlViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityUploadXmlBinding.inflate(layoutInflater)
         setContentView(binding.root)
         initUI()
+
+        //////////
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        /////////////
+        /**
+         * Este fragmento de código se utiliza para gestionar los márgenes del sistema (Window Insets) en aplicaciones
+         * Android que usan vistas XML. Su función principal es evitar que el contenido de la pantalla quede tapado o
+         * superpuesto por los elementos del sistema, como la barra de estado (arriba) o la barra de navegación (abajo).
+         */
     }
 
     private fun initUI() {
