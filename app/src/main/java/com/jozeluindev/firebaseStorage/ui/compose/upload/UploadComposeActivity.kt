@@ -22,6 +22,9 @@ class UploadComposeActivity : AppCompatActivity() {
         binding = ActivityUploadComposeBinding.inflate(layoutInflater)
 
         enableEdgeToEdge()
+        //enableEdgeToEdge, Forma equipo con el ViewCompat consiguiendo:
+        //Ocupar el 100% de la pantalla, Hacer las barras del sistema transparentes y cumplir con pautas
+        // de diseño modernas de Android
         setContentView(binding.root)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

@@ -42,3 +42,86 @@ class UploadXmlActivity : AppCompatActivity() {
 ````
 Asi nos aseguaramos que la unica manera de acceder a la pantalla es atraves de la funcion Create. Si necesitaramos mas variables irian
 despues de la variable del context.
+
+# 4-20 Configurando el proyecto en Jetpack Compose #
+
+Primero hay que explicar que dentro de un proyecto xml se puede llegar a trampear y colcocar compose.
+Primero tenemos que implementar nuevas librerias y en el buildefeatures del build.gradle(app), tenemos que colcolar compose=true y el composeOptions
+````kotlin
+ buildFeatures {
+        viewBinding = true
+        compose=true
+    }
+    composeOptions{
+        kotlinCompilerExtensionVersion="1.4.0"
+    }
+````
+Ahora creamos un directorio nuevo en nuestra carpeta de compose llamado upload y dentro creamos una nueva clase llamada UploadComposeActivity.
+Le colocamos el binding anunque no lo vamos a uitilizar mucho, y tambien colcamos el root:
+
+````kotlin
+class UploadComposeActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityUploadComposeBinding
+    //Para poder entrar desde fuera
+    companion object {
+        fun create(context: Context): Intent = Intent(context, UploadComposeActivity::class.java)
+    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityUploadComposeBinding.inflate(layoutInflater)
+
+        enableEdgeToEdge()
+        //enableEdgeToEdge, Forma equipo con el ViewCompat consiguiendo:
+        //Ocupar el 100% de la pantalla, Hacer las barras del sistema transparentes y cumplir con pautas
+        // de diseño modernas de Android
+        setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        binding.composeView.setContent {//Todo lo que haya aqui podra ser compose
+
+            UploadScreen()
+        }
+
+
+    }
+
+````
+Ahora vamos al xml y vamos a crear una unica vista:
+````html
+  <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/composeView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+
+        />
+````
+Entonces accediendo con el binding al composeView,todo lo que haya aqui podra ser compose.
+
+Ahora que ya lo tenemos todo montado, trabajaremos dentro de UploadScreen(), y en compose. 
+Como puedes observar en el UploadComposeActivity, tambien hemos creado el companion object que contiene la funcion create.
+Ahora simplemente en el mainActivity colocamos en el binding el click listener del boton
+````kotlin
+ binding.btnNavigateCompose.setOnClickListener {
+            startActivity(
+                UploadComposeActivity.create(
+                    this
+                )
+            )
+        }
+````
+
+
+
+
+
+
