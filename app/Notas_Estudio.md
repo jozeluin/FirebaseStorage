@@ -133,4 +133,27 @@ Ahora vamos al activity_upload_xml.xml y vamos a colocar un boton para sacar pho
         binding.fabImage.setOnClickListener { takePhoto() }
     }
 ````
-Ahora tenemos que crear la funcion uploadBasicImage(uri), en el UpLoadXmlViewModel 18:21
+Ahora tenemos que crear la funcion uploadBasicImage(uri), en el UpLoadXmlViewModel.
+No necesitamos x ahora ni currotinas. Desde alli lo que hacemos es llamar a otra funcion del StorageService
+````kotlin
+@HiltViewModel
+class UploadXMlViewModel @Inject constructor(private val storageService: StorageService): ViewModel() {
+    fun uploadBasicImage(uri: Uri) {
+        storageService.uploadBasicImage(uri)
+    }
+}
+````
+Creamos la funcion uploadBasicImage en el storageService, alli necesitaremos una referencia que sera donde guardamos la informacion.
+ ````kotlin
+    fun uploadBasicImage(uri: Uri) {
+    val reference = storage.reference.child(uri.lastPathSegment.orEmpty())
+    reference.putFile(uri)
+}
+ ````
+Intentamos probar, y nos da fallo de Hilt. Cambiamos la version de kotlin a una mas antigua, y colocamos el jvmToolchain.
+Y entonces funciona, y nos da un nuevo error al tomar la foto. 
+Vamos al buidGradle generico y colocamos el google services y en el otro buildgradle. Pero nos da otro error.
+Nos da otro error por que nos falta una parte del nombre, eso arriba ya lo he puesto
+````kotlin
+val reference = storage.reference.child(uri.lastPathSegment.orEmpty())//Esto esta bien
+````
