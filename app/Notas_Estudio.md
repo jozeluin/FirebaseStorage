@@ -41,14 +41,14 @@ Ahora preparamos el dialog:
                             border = BorderStroke(2.dp,colorResource(id = R.color.green)),
                             shape = RoundedCornerShape(42)
                         ) {
-                            Text(text = "Camera",color= colorResource(id = R.color.green))
+                            Text(text = "Camera",color= colorResource(id = R.color.green))//acceder a los recursos de xml desde compose
 
 
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             onClick = {
-                                intentGalleryLauncher.launch("image/*")
+                                intentGalleryLauncher.launch("image/*")//coger image de todos los formatos
                                 showImageDialog = false
                             },
                             modifier = Modifier
@@ -70,4 +70,6 @@ Ahora preparamos el dialog:
             }
         }
 ````
-5:45
+Como vemos vamos creando los botones.
+Pero hay un error al copiar y al pergar la variable intentGalleryLauncher del Xml, poniamos uri y era "it". Y va bien hemos seleccionado una foto
+de la galeria y lo hemos trasladado a firebase.
